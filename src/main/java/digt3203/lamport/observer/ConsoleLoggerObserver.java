@@ -10,43 +10,43 @@ public class ConsoleLoggerObserver implements EventObserver {
         System.out.println(format(event));
     }
 
-    static String format(LogEvent e) {
-        switch (e.getEventType()) {
+    static String format(LogEvent event) {
+        switch (event.getEventType()) {
             case INTERNAL:
-                return e.getProcessId() + " INTERNAL"
-                     + " oldClock=" + e.getClockBefore()
-                     + " newClock=" + e.getClockAfter()
-                     + " payload=\"" + e.getPayload() + "\"";
+                return event.getProcessId() + " INTERNAL"
+                     + " oldClock=" + event.getClockBefore()
+                     + " newClock=" + event.getClockAfter()
+                     + " payload=\"" + event.getPayload() + "\"";
 
             case SEND:
-                return e.getProcessId() + " SEND"
-                     + " messageId=" + e.getMessageId()
-                     + " to " + e.getPeerId()
-                     + " timestamp=" + e.getClockAfter()
-                     + " payload=\"" + e.getPayload() + "\"";
+                return event.getProcessId() + " SEND"
+                     + " messageId=" + event.getMessageId()
+                     + " to " + event.getPeerId()
+                     + " timestamp=" + event.getClockAfter()
+                     + " payload=\"" + event.getPayload() + "\"";
 
             case RECEIVE:
-                return e.getProcessId() + " RECEIVE"
-                     + " messageId=" + e.getMessageId()
-                     + " from " + e.getPeerId()
-                     + " receivedTimestamp=" + e.getReceivedTimestamp()
-                     + " oldClock=" + e.getClockBefore()
-                     + " newClock=" + e.getClockAfter();
+                return event.getProcessId() + " RECEIVE"
+                     + " messageId=" + event.getMessageId()
+                     + " from " + event.getPeerId()
+                     + " receivedTimestamp=" + event.getReceivedTimestamp()
+                     + " oldClock=" + event.getClockBefore()
+                     + " newClock=" + event.getClockAfter();
 
             case TERMINATE_SEND:
-                return e.getProcessId() + " TERMINATE_SEND"
-                     + " to " + e.getPeerId()
-                     + " timestamp=" + e.getClockAfter();
+                return event.getProcessId() + " TERMINATE_SEND"
+                     + " to " + event.getPeerId()
+                     + " timestamp=" + event.getClockAfter();
 
             case TERMINATE_RECEIVE:
-                return e.getProcessId() + " TERMINATE_RECEIVE"
-                     + " from " + e.getPeerId()
-                     + " receivedTimestamp=" + e.getReceivedTimestamp()
-                     + " oldClock=" + e.getClockBefore()
-                     + " newClock=" + e.getClockAfter();
+                return event.getProcessId() + " TERMINATE_RECEIVE"
+                     + " from " + event.getPeerId()
+                     + " receivedTimestamp=" + event.getReceivedTimestamp()
+                     + " oldClock=" + event.getClockBefore()
+                     + " newClock=" + event.getClockAfter();
 
             default:
-                return e.getProcessId() + " UNKNOWN_EVENT";
+                return event.getProcessId() + " UNKNOWN_EVENT";
         }
     }
 }

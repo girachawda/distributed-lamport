@@ -1,5 +1,7 @@
 package digt3203.lamport.communication;
 
+import java.util.regex.Pattern;
+
 /**
  * Converts Message objects to and from the wire format.
  * Wire format (pipe-delimited, single line):
@@ -9,6 +11,8 @@ package digt3203.lamport.communication;
 public class MessageSerializer {
 
     private static final char DELIMITER = '|';
+    private static final int FIELD_COUNT = 8;
+    private static final String SPLIT_PATTERN = Pattern.quote(String.valueOf(DELIMITER));
 
     /** Serializes a Message to a single line (no trailing newline). */
     public static String serialize(Message msg) {
@@ -24,8 +28,8 @@ public class MessageSerializer {
 
     /** Deserializes a single wire-format line back into a Message. */
     public static Message deserialize(String line) {
-        String[] parts = line.split("\\|", 8);
-        if (parts.length < 8) {
+        String[] parts = line.split(SPLIT_PATTERN, FIELD_COUNT);
+        if (parts.length < FIELD_COUNT) {
             throw new IllegalArgumentException("Malformed message: " + line);
         }
         String      messageId        = parts[0];

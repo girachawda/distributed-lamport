@@ -22,8 +22,8 @@ import java.util.concurrent.LinkedBlockingQueue;
  */
 public class DistributedProcess {
 
-    static final int MIN_DELAY_MS = 300;
-    static final int MAX_DELAY_MS = 1200;
+    public static final int MIN_DELAY_MS = 300;
+    public static final int MAX_DELAY_MS = 1200;
 
     private final String                  processId;
     private final LamportClock            clock;

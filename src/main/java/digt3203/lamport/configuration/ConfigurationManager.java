@@ -16,6 +16,8 @@ import java.util.Map;
  */
 public class ConfigurationManager {
 
+    private static final int EXPECTED_TOKENS = 3;
+
     private static volatile ConfigurationManager instance;
     private final Map<String, ProcessConfig> processes = new LinkedHashMap<>();
 
@@ -46,7 +48,7 @@ public class ConfigurationManager {
                 line = line.trim();
                 if (line.isEmpty() || line.startsWith("#")) continue;
                 String[] parts = line.split("\\s+");
-                if (parts.length < 3) continue;
+                if (parts.length < EXPECTED_TOKENS) continue;
                 String id   = parts[0];
                 String host = parts[1];
                 int    port = Integer.parseInt(parts[2]);
@@ -75,7 +77,7 @@ public class ConfigurationManager {
      * Used by Sender to build the list of valid destinations.
      */
     public List<String> getPeerIds(String ownId) {
-        List<String> peers = new ArrayList<>(processes.keySet());
+        List<String> peers = getAllProcessIds();
         peers.remove(ownId);
         return peers;
     }

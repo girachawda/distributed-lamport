@@ -6,6 +6,8 @@ package digt3203.lamport.observer;
  */
 public class LogEvent {
 
+    public static final long NO_RECEIVED_TIMESTAMP = 0;
+
     private final String    processId;
     private final EventType eventType;
     private final long      clockBefore;

@@ -35,17 +35,17 @@ public class Sender extends Thread {
     private static final int MAX_CONNECT_RETRIES = 5;
     private static final int RETRY_DELAY_MS      = 500;
 
-    private final String                     processId;
-    private final LamportClock               clock;
-    private final EventManager               eventManager;
-    private final TerminationCoordinator     coordinator;
+    private final String                       processId;
+    private final LamportClock                 clock;
+    private final EventManager                 eventManager;
+    private final TerminationCoordinator       coordinator;
     private final DestinationSelectionStrategy destStrategy;
-    private final EventScheduleStrategy      schedStrategy;
-    private final List<String>               peerIds;
-    private final int                        minDelayMs;
-    private final int                        maxDelayMs;
-    private final ConfigurationManager       config;
-    private final Random                     random = new Random();
+    private final EventScheduleStrategy        schedStrategy;
+    private final List<String>                 peerIds;
+    private final int                          minDelayMs;
+    private final int                          maxDelayMs;
+    private final ConfigurationManager         config;
+    private final Random                       random = new Random();
 
     public Sender(String processId, LamportClock clock, EventManager eventManager,
                   TerminationCoordinator coordinator,
@@ -56,24 +56,23 @@ public class Sender extends Thread {
                   ConfigurationManager config) {
         super("Sender-" + processId);
         setDaemon(false);
-        this.processId    = processId;
-        this.clock        = clock;
-        this.eventManager = eventManager;
-        this.coordinator  = coordinator;
-        this.destStrategy = destStrategy;
+        this.processId     = processId;
+        this.clock         = clock;
+        this.eventManager  = eventManager;
+        this.coordinator   = coordinator;
+        this.destStrategy  = destStrategy;
         this.schedStrategy = schedStrategy;
-        this.peerIds      = peerIds;
-        this.minDelayMs   = minDelayMs;
-        this.maxDelayMs   = maxDelayMs;
-        this.config       = config;
+        this.peerIds       = peerIds;
+        this.minDelayMs    = minDelayMs;
+        this.maxDelayMs    = maxDelayMs;
+        this.config        = config;
     }
 
     @Override
     public void run() {
         while (!Thread.currentThread().isInterrupted()) {
             try {
-                int delay = minDelayMs + random.nextInt(maxDelayMs - minDelayMs + 1);
-                Thread.sleep(delay);
+                Thread.sleep(nextDelay());
 
                 if (!schedStrategy.isSendEvent()) {
                     // InternalEventGenerator handles internal events on its own thread
@@ -85,21 +84,7 @@ public class Sender extends Thread {
                     break; // another iteration raced past 100
                 }
 
-                String dest      = destStrategy.selectDestination(peerIds);
-                long   before    = clock.getCurrentTime();
-                long   timestamp = clock.incrementForSend();
-                String payload   = "msg_" + seq + "_from_" + processId;
-                Message msg      = MessageFactory.createApplication(processId, dest, timestamp, seq, payload);
-
-                if (sendMessage(msg, dest)) {
-                    eventManager.publish(new LogEvent(
-                            processId, EventType.SEND,
-                            before, timestamp,
-                            msg.getMessageId(), dest,
-                            0, payload));
-                } else {
-                    System.err.println("[" + processId + "] Failed to deliver " + msg.getMessageId() + " to " + dest);
-                }
+                sendApplicationMessage(seq);
 
                 if (seq == TerminationCoordinator.MAX_APP_MESSAGES) {
                     coordinator.markSendingDone();
@@ -113,21 +98,36 @@ public class Sender extends Thread {
         }
     }
 
+    private void sendApplicationMessage(int seq) {
+        String  dest      = destStrategy.selectDestination(peerIds);
+        long    before    = clock.getCurrentTime();
+        long    timestamp = clock.incrementForSend();
+        String  payload   = "msg_" + seq + "_from_" + processId;
+        Message msg       = MessageFactory.createApplication(processId, dest, timestamp, seq, payload);
+        dispatch(msg, dest, EventType.SEND, payload, before, timestamp);
+    }
+
     private void sendTerminateMessages() {
         for (String peer : peerIds) {
             long    before    = clock.getCurrentTime();
             long    timestamp = clock.incrementForSend();
             Message term      = MessageFactory.createTerminate(processId, peer, timestamp);
+            dispatch(term, peer, EventType.TERMINATE_SEND, "TERMINATE", before, timestamp);
+        }
+    }
 
-            if (sendMessage(term, peer)) {
-                eventManager.publish(new LogEvent(
-                        processId, EventType.TERMINATE_SEND,
-                        before, timestamp,
-                        term.getMessageId(), peer,
-                        0, "TERMINATE"));
-            } else {
-                System.err.println("[" + processId + "] Failed to send TERMINATE to " + peer);
-            }
+    private void dispatch(Message msg, String dest, EventType type, String payload,
+                          long before, long timestamp) {
+        if (sendMessage(msg, dest)) {
+            eventManager.publish(new LogEvent(
+                    processId, type,
+                    before, timestamp,
+                    msg.getMessageId(), dest,
+                    LogEvent.NO_RECEIVED_TIMESTAMP, payload));
+        } else if (type == EventType.TERMINATE_SEND) {
+            System.err.println("[" + processId + "] Failed to send TERMINATE to " + dest);
+        } else {
+            System.err.println("[" + processId + "] Failed to deliver " + msg.getMessageId() + " to " + dest);
         }
     }
 
@@ -143,14 +143,25 @@ public class Sender extends Thread {
                 writer.println(MessageSerializer.serialize(msg));
                 return true;
             } catch (IOException e) {
-                if (attempt < MAX_CONNECT_RETRIES) {
-                    try { Thread.sleep(RETRY_DELAY_MS); } catch (InterruptedException ie) {
-                        Thread.currentThread().interrupt();
-                        return false;
-                    }
+                if (attempt < MAX_CONNECT_RETRIES && !sleepBeforeRetry()) {
+                    return false;
                 }
             }
         }
         return false;
+    }
+
+    private int nextDelay() {
+        return minDelayMs + random.nextInt(maxDelayMs - minDelayMs + 1);
+    }
+
+    private boolean sleepBeforeRetry() {
+        try {
+            Thread.sleep(RETRY_DELAY_MS);
+            return true;
+        } catch (InterruptedException ie) {
+            Thread.currentThread().interrupt();
+            return false;
+        }
     }
 }

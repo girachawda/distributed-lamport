@@ -41,8 +41,7 @@ public class InternalEventGenerator extends Thread {
     public void run() {
         while (!Thread.currentThread().isInterrupted()) {
             try {
-                int delay = minDelayMs + random.nextInt(maxDelayMs - minDelayMs + 1);
-                Thread.sleep(delay);
+                Thread.sleep(nextDelay());
 
                 long before  = clock.getCurrentTime();
                 long after   = clock.incrementForInternalEvent();
@@ -53,11 +52,15 @@ public class InternalEventGenerator extends Thread {
                 eventManager.publish(new LogEvent(
                         processId, EventType.INTERNAL,
                         before, after,
-                        null, null, 0, payload));
+                        null, null, LogEvent.NO_RECEIVED_TIMESTAMP, payload));
 
             } catch (InterruptedException e) {
                 Thread.currentThread().interrupt();
             }
         }
+    }
+
+    private int nextDelay() {
+        return minDelayMs + random.nextInt(maxDelayMs - minDelayMs + 1);
     }
 }
