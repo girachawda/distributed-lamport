@@ -18,20 +18,10 @@ import java.net.Socket;
 import java.util.List;
 import java.util.Random;
 
-/**
- * Scheduling loop thread for one distributed process.
- *
- * At each step: sleeps a random delay, then uses EventScheduleStrategy to decide
- * whether this step is a SEND event or skipped (internal events run independently
- * on InternalEventGenerator). After 100 APPLICATION messages, sends TERMINATE to
- * all peers and exits.
- *
- * Uses short-lived TCP connections (one socket per message). Retries on connection
- * failure to handle the startup race where a destination's ServerSocket may not yet
- * be listening.
- */
 public class Sender extends Thread {
 
+    // Retry on connection refused — handles startup race where destination ServerSocket
+    // may not be open yet when this process first tries to send
     private static final int MAX_CONNECT_RETRIES = 5;
     private static final int RETRY_DELAY_MS      = 500;
 
@@ -75,13 +65,12 @@ public class Sender extends Thread {
                 Thread.sleep(nextDelay());
 
                 if (!schedStrategy.isSendEvent()) {
-                    // InternalEventGenerator handles internal events on its own thread
                     continue;
                 }
 
                 int seq = coordinator.incrementAppSent();
                 if (seq > TerminationCoordinator.MAX_APP_MESSAGES) {
-                    break; // another iteration raced past 100
+                    break;
                 }
 
                 sendApplicationMessage(seq);

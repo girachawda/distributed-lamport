@@ -1,9 +1,5 @@
 package digt3203.lamport.observer;
 
-/**
- * Immutable value object carrying all data needed to log one event.
- * Published by the process threads; consumed by registered EventObservers.
- */
 public class LogEvent {
 
     public static final long NO_RECEIVED_TIMESTAMP = 0;
@@ -12,9 +8,9 @@ public class LogEvent {
     private final EventType eventType;
     private final long      clockBefore;
     private final long      clockAfter;
-    private final String    messageId;         // null for INTERNAL events
-    private final String    peerId;            // senderId for RECEIVE; receiverId for SEND
-    private final long      receivedTimestamp; // only meaningful for RECEIVE events
+    private final String    messageId;          // null for INTERNAL events
+    private final String    peerId;             // sender for RECEIVE, receiver for SEND
+    private final long      receivedTimestamp;
     private final String    payload;
 
     public LogEvent(String processId, EventType eventType,

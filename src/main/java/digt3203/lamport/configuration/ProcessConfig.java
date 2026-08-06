@@ -1,8 +1,5 @@
 package digt3203.lamport.configuration;
 
-/**
- * Immutable value object holding the network address of one distributed process.
- */
 public class ProcessConfig {
 
     private final String processId;

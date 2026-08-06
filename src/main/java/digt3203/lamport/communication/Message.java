@@ -1,9 +1,5 @@
 package digt3203.lamport.communication;
 
-/**
- * Immutable value object representing one inter-process message.
- * All fields are set at construction time and never modified.
- */
 public class Message {
 
     private final String      messageId;
@@ -13,7 +9,7 @@ public class Message {
     private final long        lamportTimestamp;
     private final String      payload;
     private final int         sequenceNumber;
-    private final long        physicalSendTime;  // wall-clock ms, logging/debug only
+    private final long        physicalSendTime;
 
     public Message(String messageId, String senderId, String receiverId,
                    MessageType messageType, long lamportTimestamp,

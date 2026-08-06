@@ -1,0 +1,387 @@
+P3 RECEIVE messageId=M-P1-003 from P1 receivedTimestamp=12 oldClock=0 newClock=13
+P3 RECEIVE messageId=M-P2-002 from P2 receivedTimestamp=5 oldClock=13 newClock=14
+P3 INTERNAL oldClock=14 newClock=15 payload="local_computation_1_by_P3"
+P3 INTERNAL oldClock=15 newClock=16 payload="local_computation_2_by_P3"
+P3 INTERNAL oldClock=16 newClock=17 payload="local_computation_3_by_P3"
+P3 INTERNAL oldClock=17 newClock=18 payload="local_computation_4_by_P3"
+P3 SEND messageId=M-P3-001 to P2 timestamp=19 payload="msg_1_from_P3"
+P3 INTERNAL oldClock=19 newClock=20 payload="local_computation_5_by_P3"
+P3 SEND messageId=M-P3-002 to P1 timestamp=21 payload="msg_2_from_P3"
+P3 INTERNAL oldClock=21 newClock=22 payload="local_computation_6_by_P3"
+P3 INTERNAL oldClock=22 newClock=23 payload="local_computation_7_by_P3"
+P3 INTERNAL oldClock=23 newClock=24 payload="local_computation_8_by_P3"
+P3 RECEIVE messageId=M-P4-002 from P4 receivedTimestamp=28 oldClock=24 newClock=29
+P3 INTERNAL oldClock=29 newClock=30 payload="local_computation_9_by_P3"
+P3 SEND messageId=M-P3-003 to P4 timestamp=31 payload="msg_3_from_P3"
+P3 INTERNAL oldClock=31 newClock=32 payload="local_computation_10_by_P3"
+P3 SEND messageId=M-P3-004 to P2 timestamp=33 payload="msg_4_from_P3"
+P3 INTERNAL oldClock=33 newClock=34 payload="local_computation_11_by_P3"
+P3 RECEIVE messageId=M-P4-005 from P4 receivedTimestamp=37 oldClock=34 newClock=38
+P3 INTERNAL oldClock=38 newClock=39 payload="local_computation_12_by_P3"
+P3 SEND messageId=M-P3-005 to P2 timestamp=40 payload="msg_5_from_P3"
+P3 INTERNAL oldClock=40 newClock=41 payload="local_computation_13_by_P3"
+P3 INTERNAL oldClock=41 newClock=42 payload="local_computation_14_by_P3"
+P3 SEND messageId=M-P3-006 to P2 timestamp=43 payload="msg_6_from_P3"
+P3 INTERNAL oldClock=43 newClock=44 payload="local_computation_15_by_P3"
+P3 INTERNAL oldClock=44 newClock=45 payload="local_computation_16_by_P3"
+P3 INTERNAL oldClock=45 newClock=46 payload="local_computation_17_by_P3"
+P3 INTERNAL oldClock=46 newClock=47 payload="local_computation_18_by_P3"
+P3 INTERNAL oldClock=47 newClock=48 payload="local_computation_19_by_P3"
+P3 INTERNAL oldClock=48 newClock=49 payload="local_computation_20_by_P3"
+P3 RECEIVE messageId=M-P1-010 from P1 receivedTimestamp=66 oldClock=49 newClock=67
+P3 INTERNAL oldClock=67 newClock=68 payload="local_computation_21_by_P3"
+P3 SEND messageId=M-P3-007 to P2 timestamp=69 payload="msg_7_from_P3"
+P3 INTERNAL oldClock=69 newClock=70 payload="local_computation_22_by_P3"
+P3 INTERNAL oldClock=70 newClock=71 payload="local_computation_23_by_P3"
+P3 SEND messageId=M-P3-008 to P2 timestamp=72 payload="msg_8_from_P3"
+P3 INTERNAL oldClock=72 newClock=73 payload="local_computation_24_by_P3"
+P3 SEND messageId=M-P3-009 to P4 timestamp=74 payload="msg_9_from_P3"
+P3 SEND messageId=M-P3-010 to P1 timestamp=75 payload="msg_10_from_P3"
+P3 INTERNAL oldClock=75 newClock=76 payload="local_computation_25_by_P3"
+P3 RECEIVE messageId=M-P4-012 from P4 receivedTimestamp=90 oldClock=76 newClock=91
+P3 SEND messageId=M-P3-011 to P4 timestamp=92 payload="msg_11_from_P3"
+P3 INTERNAL oldClock=92 newClock=93 payload="local_computation_26_by_P3"
+P3 RECEIVE messageId=M-P1-015 from P1 receivedTimestamp=89 oldClock=93 newClock=94
+P3 SEND messageId=M-P3-012 to P1 timestamp=95 payload="msg_12_from_P3"
+P3 RECEIVE messageId=M-P2-014 from P2 receivedTimestamp=92 oldClock=95 newClock=96
+P3 INTERNAL oldClock=96 newClock=97 payload="local_computation_27_by_P3"
+P3 SEND messageId=M-P3-013 to P2 timestamp=98 payload="msg_13_from_P3"
+P3 INTERNAL oldClock=98 newClock=99 payload="local_computation_28_by_P3"
+P3 SEND messageId=M-P3-014 to P2 timestamp=100 payload="msg_14_from_P3"
+P3 RECEIVE messageId=M-P2-016 from P2 receivedTimestamp=111 oldClock=100 newClock=112
+P3 INTERNAL oldClock=112 newClock=113 payload="local_computation_29_by_P3"
+P3 INTERNAL oldClock=113 newClock=114 payload="local_computation_30_by_P3"
+P3 RECEIVE messageId=M-P2-017 from P2 receivedTimestamp=114 oldClock=114 newClock=115
+P3 SEND messageId=M-P3-015 to P4 timestamp=116 payload="msg_15_from_P3"
+P3 INTERNAL oldClock=116 newClock=117 payload="local_computation_31_by_P3"
+P3 SEND messageId=M-P3-016 to P1 timestamp=118 payload="msg_16_from_P3"
+P3 INTERNAL oldClock=118 newClock=119 payload="local_computation_32_by_P3"
+P3 INTERNAL oldClock=119 newClock=120 payload="local_computation_33_by_P3"
+P3 INTERNAL oldClock=120 newClock=121 payload="local_computation_34_by_P3"
+P3 RECEIVE messageId=M-P2-019 from P2 receivedTimestamp=125 oldClock=121 newClock=126
+P3 INTERNAL oldClock=126 newClock=127 payload="local_computation_35_by_P3"
+P3 INTERNAL oldClock=127 newClock=128 payload="local_computation_36_by_P3"
+P3 RECEIVE messageId=M-P4-017 from P4 receivedTimestamp=125 oldClock=128 newClock=129
+P3 INTERNAL oldClock=129 newClock=130 payload="local_computation_37_by_P3"
+P3 SEND messageId=M-P3-017 to P1 timestamp=131 payload="msg_17_from_P3"
+P3 INTERNAL oldClock=131 newClock=132 payload="local_computation_38_by_P3"
+P3 SEND messageId=M-P3-018 to P4 timestamp=133 payload="msg_18_from_P3"
+P3 RECEIVE messageId=M-P1-021 from P1 receivedTimestamp=138 oldClock=133 newClock=139
+P3 INTERNAL oldClock=139 newClock=140 payload="local_computation_39_by_P3"
+P3 RECEIVE messageId=M-P4-019 from P4 receivedTimestamp=138 oldClock=140 newClock=141
+P3 SEND messageId=M-P3-019 to P2 timestamp=142 payload="msg_19_from_P3"
+P3 INTERNAL oldClock=142 newClock=143 payload="local_computation_40_by_P3"
+P3 RECEIVE messageId=M-P4-020 from P4 receivedTimestamp=143 oldClock=143 newClock=144
+P3 RECEIVE messageId=M-P2-022 from P2 receivedTimestamp=145 oldClock=144 newClock=146
+P3 INTERNAL oldClock=146 newClock=147 payload="local_computation_41_by_P3"
+P3 SEND messageId=M-P3-020 to P4 timestamp=148 payload="msg_20_from_P3"
+P3 INTERNAL oldClock=148 newClock=149 payload="local_computation_42_by_P3"
+P3 INTERNAL oldClock=149 newClock=150 payload="local_computation_43_by_P3"
+P3 INTERNAL oldClock=150 newClock=151 payload="local_computation_44_by_P3"
+P3 SEND messageId=M-P3-021 to P4 timestamp=152 payload="msg_21_from_P3"
+P3 RECEIVE messageId=M-P4-022 from P4 receivedTimestamp=154 oldClock=152 newClock=155
+P3 INTERNAL oldClock=155 newClock=156 payload="local_computation_45_by_P3"
+P3 SEND messageId=M-P3-022 to P1 timestamp=157 payload="msg_22_from_P3"
+P3 INTERNAL oldClock=157 newClock=158 payload="local_computation_46_by_P3"
+P3 RECEIVE messageId=M-P2-024 from P2 receivedTimestamp=160 oldClock=158 newClock=161
+P3 INTERNAL oldClock=161 newClock=162 payload="local_computation_47_by_P3"
+P3 INTERNAL oldClock=162 newClock=163 payload="local_computation_48_by_P3"
+P3 SEND messageId=M-P3-023 to P1 timestamp=164 payload="msg_23_from_P3"
+P3 SEND messageId=M-P3-024 to P1 timestamp=165 payload="msg_24_from_P3"
+P3 RECEIVE messageId=M-P2-026 from P2 receivedTimestamp=172 oldClock=165 newClock=173
+P3 INTERNAL oldClock=173 newClock=174 payload="local_computation_49_by_P3"
+P3 SEND messageId=M-P3-025 to P2 timestamp=175 payload="msg_25_from_P3"
+P3 INTERNAL oldClock=175 newClock=176 payload="local_computation_50_by_P3"
+P3 RECEIVE messageId=M-P4-026 from P4 receivedTimestamp=169 oldClock=176 newClock=177
+P3 SEND messageId=M-P3-026 to P4 timestamp=178 payload="msg_26_from_P3"
+P3 INTERNAL oldClock=178 newClock=179 payload="local_computation_51_by_P3"
+P3 SEND messageId=M-P3-027 to P2 timestamp=180 payload="msg_27_from_P3"
+P3 SEND messageId=M-P3-028 to P4 timestamp=181 payload="msg_28_from_P3"
+P3 INTERNAL oldClock=181 newClock=182 payload="local_computation_52_by_P3"
+P3 INTERNAL oldClock=182 newClock=183 payload="local_computation_53_by_P3"
+P3 RECEIVE messageId=M-P4-029 from P4 receivedTimestamp=194 oldClock=183 newClock=195
+P3 INTERNAL oldClock=195 newClock=196 payload="local_computation_54_by_P3"
+P3 SEND messageId=M-P3-029 to P2 timestamp=197 payload="msg_29_from_P3"
+P3 INTERNAL oldClock=197 newClock=198 payload="local_computation_55_by_P3"
+P3 RECEIVE messageId=M-P4-030 from P4 receivedTimestamp=197 oldClock=198 newClock=199
+P3 SEND messageId=M-P3-030 to P2 timestamp=200 payload="msg_30_from_P3"
+P3 INTERNAL oldClock=200 newClock=201 payload="local_computation_56_by_P3"
+P3 SEND messageId=M-P3-031 to P1 timestamp=202 payload="msg_31_from_P3"
+P3 INTERNAL oldClock=202 newClock=203 payload="local_computation_57_by_P3"
+P3 INTERNAL oldClock=203 newClock=204 payload="local_computation_58_by_P3"
+P3 SEND messageId=M-P3-032 to P1 timestamp=205 payload="msg_32_from_P3"
+P3 SEND messageId=M-P3-033 to P1 timestamp=206 payload="msg_33_from_P3"
+P3 RECEIVE messageId=M-P1-031 from P1 receivedTimestamp=210 oldClock=206 newClock=211
+P3 RECEIVE messageId=M-P2-030 from P2 receivedTimestamp=206 oldClock=211 newClock=212
+P3 INTERNAL oldClock=212 newClock=213 payload="local_computation_59_by_P3"
+P3 SEND messageId=M-P3-034 to P2 timestamp=214 payload="msg_34_from_P3"
+P3 INTERNAL oldClock=214 newClock=215 payload="local_computation_60_by_P3"
+P3 INTERNAL oldClock=215 newClock=216 payload="local_computation_61_by_P3"
+P3 RECEIVE messageId=M-P1-033 from P1 receivedTimestamp=216 oldClock=216 newClock=217
+P3 INTERNAL oldClock=217 newClock=218 payload="local_computation_62_by_P3"
+P3 SEND messageId=M-P3-035 to P2 timestamp=219 payload="msg_35_from_P3"
+P3 RECEIVE messageId=M-P2-034 from P2 receivedTimestamp=223 oldClock=219 newClock=224
+P3 SEND messageId=M-P3-036 to P4 timestamp=225 payload="msg_36_from_P3"
+P3 RECEIVE messageId=M-P2-035 from P2 receivedTimestamp=226 oldClock=225 newClock=227
+P3 INTERNAL oldClock=227 newClock=228 payload="local_computation_63_by_P3"
+P3 INTERNAL oldClock=228 newClock=229 payload="local_computation_64_by_P3"
+P3 SEND messageId=M-P3-037 to P2 timestamp=230 payload="msg_37_from_P3"
+P3 RECEIVE messageId=M-P2-036 from P2 receivedTimestamp=233 oldClock=230 newClock=234
+P3 INTERNAL oldClock=234 newClock=235 payload="local_computation_65_by_P3"
+P3 RECEIVE messageId=M-P4-034 from P4 receivedTimestamp=230 oldClock=235 newClock=236
+P3 SEND messageId=M-P3-038 to P1 timestamp=237 payload="msg_38_from_P3"
+P3 RECEIVE messageId=M-P4-035 from P4 receivedTimestamp=232 oldClock=237 newClock=238
+P3 INTERNAL oldClock=238 newClock=239 payload="local_computation_66_by_P3"
+P3 INTERNAL oldClock=239 newClock=240 payload="local_computation_67_by_P3"
+P3 RECEIVE messageId=M-P4-037 from P4 receivedTimestamp=242 oldClock=240 newClock=243
+P3 INTERNAL oldClock=243 newClock=244 payload="local_computation_68_by_P3"
+P3 RECEIVE messageId=M-P4-038 from P4 receivedTimestamp=244 oldClock=244 newClock=245
+P3 SEND messageId=M-P3-039 to P4 timestamp=246 payload="msg_39_from_P3"
+P3 INTERNAL oldClock=246 newClock=247 payload="local_computation_69_by_P3"
+P3 SEND messageId=M-P3-040 to P4 timestamp=248 payload="msg_40_from_P3"
+P3 INTERNAL oldClock=248 newClock=249 payload="local_computation_70_by_P3"
+P3 RECEIVE messageId=M-P1-038 from P1 receivedTimestamp=256 oldClock=249 newClock=257
+P3 INTERNAL oldClock=257 newClock=258 payload="local_computation_71_by_P3"
+P3 RECEIVE messageId=M-P4-041 from P4 receivedTimestamp=255 oldClock=258 newClock=259
+P3 INTERNAL oldClock=259 newClock=260 payload="local_computation_72_by_P3"
+P3 INTERNAL oldClock=260 newClock=261 payload="local_computation_73_by_P3"
+P3 INTERNAL oldClock=261 newClock=262 payload="local_computation_74_by_P3"
+P3 INTERNAL oldClock=262 newClock=263 payload="local_computation_75_by_P3"
+P3 SEND messageId=M-P3-041 to P2 timestamp=264 payload="msg_41_from_P3"
+P3 RECEIVE messageId=M-P2-040 from P2 receivedTimestamp=267 oldClock=264 newClock=268
+P3 INTERNAL oldClock=268 newClock=269 payload="local_computation_76_by_P3"
+P3 INTERNAL oldClock=269 newClock=270 payload="local_computation_77_by_P3"
+P3 RECEIVE messageId=M-P2-041 from P2 receivedTimestamp=269 oldClock=270 newClock=271
+P3 INTERNAL oldClock=271 newClock=272 payload="local_computation_78_by_P3"
+P3 SEND messageId=M-P3-042 to P2 timestamp=273 payload="msg_42_from_P3"
+P3 INTERNAL oldClock=273 newClock=274 payload="local_computation_79_by_P3"
+P3 SEND messageId=M-P3-043 to P2 timestamp=275 payload="msg_43_from_P3"
+P3 INTERNAL oldClock=275 newClock=276 payload="local_computation_80_by_P3"
+P3 INTERNAL oldClock=276 newClock=277 payload="local_computation_81_by_P3"
+P3 SEND messageId=M-P3-044 to P4 timestamp=278 payload="msg_44_from_P3"
+P3 INTERNAL oldClock=278 newClock=279 payload="local_computation_82_by_P3"
+P3 RECEIVE messageId=M-P4-045 from P4 receivedTimestamp=283 oldClock=279 newClock=284
+P3 SEND messageId=M-P3-045 to P2 timestamp=285 payload="msg_45_from_P3"
+P3 INTERNAL oldClock=285 newClock=286 payload="local_computation_83_by_P3"
+P3 RECEIVE messageId=M-P2-045 from P2 receivedTimestamp=290 oldClock=286 newClock=291
+P3 INTERNAL oldClock=291 newClock=292 payload="local_computation_84_by_P3"
+P3 INTERNAL oldClock=292 newClock=293 payload="local_computation_85_by_P3"
+P3 INTERNAL oldClock=293 newClock=294 payload="local_computation_86_by_P3"
+P3 INTERNAL oldClock=294 newClock=295 payload="local_computation_87_by_P3"
+P3 INTERNAL oldClock=295 newClock=296 payload="local_computation_88_by_P3"
+P3 RECEIVE messageId=M-P4-049 from P4 receivedTimestamp=302 oldClock=296 newClock=303
+P3 INTERNAL oldClock=303 newClock=304 payload="local_computation_89_by_P3"
+P3 SEND messageId=M-P3-046 to P2 timestamp=305 payload="msg_46_from_P3"
+P3 INTERNAL oldClock=305 newClock=306 payload="local_computation_90_by_P3"
+P3 RECEIVE messageId=M-P2-047 from P2 receivedTimestamp=307 oldClock=306 newClock=308
+P3 INTERNAL oldClock=308 newClock=309 payload="local_computation_91_by_P3"
+P3 SEND messageId=M-P3-047 to P2 timestamp=310 payload="msg_47_from_P3"
+P3 INTERNAL oldClock=310 newClock=311 payload="local_computation_92_by_P3"
+P3 SEND messageId=M-P3-048 to P1 timestamp=312 payload="msg_48_from_P3"
+P3 RECEIVE messageId=M-P2-049 from P2 receivedTimestamp=314 oldClock=312 newClock=315
+P3 INTERNAL oldClock=315 newClock=316 payload="local_computation_93_by_P3"
+P3 RECEIVE messageId=M-P4-051 from P4 receivedTimestamp=323 oldClock=316 newClock=324
+P3 INTERNAL oldClock=324 newClock=325 payload="local_computation_94_by_P3"
+P3 INTERNAL oldClock=325 newClock=326 payload="local_computation_95_by_P3"
+P3 SEND messageId=M-P3-049 to P4 timestamp=327 payload="msg_49_from_P3"
+P3 RECEIVE messageId=M-P2-052 from P2 receivedTimestamp=327 oldClock=327 newClock=328
+P3 INTERNAL oldClock=328 newClock=329 payload="local_computation_96_by_P3"
+P3 SEND messageId=M-P3-050 to P2 timestamp=330 payload="msg_50_from_P3"
+P3 INTERNAL oldClock=330 newClock=331 payload="local_computation_97_by_P3"
+P3 RECEIVE messageId=M-P2-053 from P2 receivedTimestamp=332 oldClock=331 newClock=333
+P3 INTERNAL oldClock=333 newClock=334 payload="local_computation_98_by_P3"
+P3 RECEIVE messageId=M-P4-052 from P4 receivedTimestamp=332 oldClock=334 newClock=335
+P3 SEND messageId=M-P3-051 to P4 timestamp=336 payload="msg_51_from_P3"
+P3 INTERNAL oldClock=336 newClock=337 payload="local_computation_99_by_P3"
+P3 RECEIVE messageId=M-P4-053 from P4 receivedTimestamp=339 oldClock=337 newClock=340
+P3 RECEIVE messageId=M-P2-055 from P2 receivedTimestamp=337 oldClock=340 newClock=341
+P3 RECEIVE messageId=M-P1-052 from P1 receivedTimestamp=338 oldClock=341 newClock=342
+P3 INTERNAL oldClock=342 newClock=343 payload="local_computation_100_by_P3"
+P3 RECEIVE messageId=M-P4-054 from P4 receivedTimestamp=341 oldClock=343 newClock=344
+P3 INTERNAL oldClock=344 newClock=345 payload="local_computation_101_by_P3"
+P3 RECEIVE messageId=M-P1-053 from P1 receivedTimestamp=339 oldClock=345 newClock=346
+P3 RECEIVE messageId=M-P2-056 from P2 receivedTimestamp=339 oldClock=346 newClock=347
+P3 INTERNAL oldClock=347 newClock=348 payload="local_computation_102_by_P3"
+P3 RECEIVE messageId=M-P2-057 from P2 receivedTimestamp=340 oldClock=348 newClock=349
+P3 INTERNAL oldClock=349 newClock=350 payload="local_computation_103_by_P3"
+P3 RECEIVE messageId=M-P1-054 from P1 receivedTimestamp=346 oldClock=350 newClock=351
+P3 SEND messageId=M-P3-052 to P2 timestamp=352 payload="msg_52_from_P3"
+P3 INTERNAL oldClock=352 newClock=353 payload="local_computation_104_by_P3"
+P3 RECEIVE messageId=M-P4-057 from P4 receivedTimestamp=346 oldClock=353 newClock=354
+P3 RECEIVE messageId=M-P1-055 from P1 receivedTimestamp=349 oldClock=354 newClock=355
+P3 SEND messageId=M-P3-053 to P4 timestamp=356 payload="msg_53_from_P3"
+P3 INTERNAL oldClock=356 newClock=357 payload="local_computation_105_by_P3"
+P3 RECEIVE messageId=M-P1-056 from P1 receivedTimestamp=351 oldClock=357 newClock=358
+P3 INTERNAL oldClock=358 newClock=359 payload="local_computation_106_by_P3"
+P3 RECEIVE messageId=M-P1-057 from P1 receivedTimestamp=353 oldClock=359 newClock=360
+P3 SEND messageId=M-P3-054 to P1 timestamp=361 payload="msg_54_from_P3"
+P3 INTERNAL oldClock=361 newClock=362 payload="local_computation_107_by_P3"
+P3 RECEIVE messageId=M-P2-061 from P2 receivedTimestamp=367 oldClock=362 newClock=368
+P3 SEND messageId=M-P3-055 to P2 timestamp=369 payload="msg_55_from_P3"
+P3 INTERNAL oldClock=369 newClock=370 payload="local_computation_108_by_P3"
+P3 INTERNAL oldClock=370 newClock=371 payload="local_computation_109_by_P3"
+P3 SEND messageId=M-P3-056 to P1 timestamp=372 payload="msg_56_from_P3"
+P3 INTERNAL oldClock=372 newClock=373 payload="local_computation_110_by_P3"
+P3 RECEIVE messageId=M-P4-061 from P4 receivedTimestamp=377 oldClock=373 newClock=378
+P3 INTERNAL oldClock=378 newClock=379 payload="local_computation_111_by_P3"
+P3 RECEIVE messageId=M-P4-062 from P4 receivedTimestamp=379 oldClock=379 newClock=380
+P3 RECEIVE messageId=M-P1-060 from P1 receivedTimestamp=377 oldClock=380 newClock=381
+P3 INTERNAL oldClock=381 newClock=382 payload="local_computation_112_by_P3"
+P3 SEND messageId=M-P3-057 to P2 timestamp=383 payload="msg_57_from_P3"
+P3 INTERNAL oldClock=383 newClock=384 payload="local_computation_113_by_P3"
+P3 SEND messageId=M-P3-058 to P4 timestamp=385 payload="msg_58_from_P3"
+P3 RECEIVE messageId=M-P2-064 from P2 receivedTimestamp=389 oldClock=385 newClock=390
+P3 INTERNAL oldClock=390 newClock=391 payload="local_computation_114_by_P3"
+P3 RECEIVE messageId=M-P4-065 from P4 receivedTimestamp=388 oldClock=391 newClock=392
+P3 INTERNAL oldClock=392 newClock=393 payload="local_computation_115_by_P3"
+P3 SEND messageId=M-P3-059 to P2 timestamp=394 payload="msg_59_from_P3"
+P3 RECEIVE messageId=M-P2-065 from P2 receivedTimestamp=399 oldClock=394 newClock=400
+P3 INTERNAL oldClock=400 newClock=401 payload="local_computation_116_by_P3"
+P3 SEND messageId=M-P3-060 to P2 timestamp=402 payload="msg_60_from_P3"
+P3 SEND messageId=M-P3-061 to P4 timestamp=403 payload="msg_61_from_P3"
+P3 RECEIVE messageId=M-P2-066 from P2 receivedTimestamp=404 oldClock=403 newClock=405
+P3 INTERNAL oldClock=405 newClock=406 payload="local_computation_117_by_P3"
+P3 INTERNAL oldClock=406 newClock=407 payload="local_computation_118_by_P3"
+P3 RECEIVE messageId=M-P1-064 from P1 receivedTimestamp=410 oldClock=407 newClock=411
+P3 INTERNAL oldClock=411 newClock=412 payload="local_computation_119_by_P3"
+P3 SEND messageId=M-P3-062 to P2 timestamp=413 payload="msg_62_from_P3"
+P3 RECEIVE messageId=M-P2-068 from P2 receivedTimestamp=416 oldClock=413 newClock=417
+P3 SEND messageId=M-P3-063 to P1 timestamp=418 payload="msg_63_from_P3"
+P3 INTERNAL oldClock=418 newClock=419 payload="local_computation_120_by_P3"
+P3 INTERNAL oldClock=419 newClock=420 payload="local_computation_121_by_P3"
+P3 RECEIVE messageId=M-P1-065 from P1 receivedTimestamp=422 oldClock=420 newClock=423
+P3 SEND messageId=M-P3-064 to P2 timestamp=424 payload="msg_64_from_P3"
+P3 INTERNAL oldClock=424 newClock=425 payload="local_computation_122_by_P3"
+P3 INTERNAL oldClock=425 newClock=426 payload="local_computation_123_by_P3"
+P3 SEND messageId=M-P3-065 to P4 timestamp=427 payload="msg_65_from_P3"
+P3 RECEIVE messageId=M-P1-067 from P1 receivedTimestamp=426 oldClock=427 newClock=428
+P3 INTERNAL oldClock=428 newClock=429 payload="local_computation_124_by_P3"
+P3 INTERNAL oldClock=429 newClock=430 payload="local_computation_125_by_P3"
+P3 RECEIVE messageId=M-P4-072 from P4 receivedTimestamp=434 oldClock=430 newClock=435
+P3 INTERNAL oldClock=435 newClock=436 payload="local_computation_126_by_P3"
+P3 SEND messageId=M-P3-066 to P1 timestamp=437 payload="msg_66_from_P3"
+P3 INTERNAL oldClock=437 newClock=438 payload="local_computation_127_by_P3"
+P3 RECEIVE messageId=M-P2-073 from P2 receivedTimestamp=440 oldClock=438 newClock=441
+P3 SEND messageId=M-P3-067 to P4 timestamp=442 payload="msg_67_from_P3"
+P3 INTERNAL oldClock=442 newClock=443 payload="local_computation_128_by_P3"
+P3 SEND messageId=M-P3-068 to P4 timestamp=444 payload="msg_68_from_P3"
+P3 INTERNAL oldClock=444 newClock=445 payload="local_computation_129_by_P3"
+P3 INTERNAL oldClock=445 newClock=446 payload="local_computation_130_by_P3"
+P3 SEND messageId=M-P3-069 to P2 timestamp=447 payload="msg_69_from_P3"
+P3 SEND messageId=M-P3-070 to P4 timestamp=448 payload="msg_70_from_P3"
+P3 INTERNAL oldClock=448 newClock=449 payload="local_computation_131_by_P3"
+P3 RECEIVE messageId=M-P1-071 from P1 receivedTimestamp=459 oldClock=449 newClock=460
+P3 RECEIVE messageId=M-P2-076 from P2 receivedTimestamp=458 oldClock=460 newClock=461
+P3 RECEIVE messageId=M-P4-077 from P4 receivedTimestamp=459 oldClock=461 newClock=462
+P3 SEND messageId=M-P3-071 to P4 timestamp=463 payload="msg_71_from_P3"
+P3 INTERNAL oldClock=463 newClock=464 payload="local_computation_132_by_P3"
+P3 SEND messageId=M-P3-072 to P2 timestamp=465 payload="msg_72_from_P3"
+P3 RECEIVE messageId=M-P4-078 from P4 receivedTimestamp=466 oldClock=465 newClock=467
+P3 SEND messageId=M-P3-073 to P4 timestamp=468 payload="msg_73_from_P3"
+P3 INTERNAL oldClock=468 newClock=469 payload="local_computation_133_by_P3"
+P3 INTERNAL oldClock=469 newClock=470 payload="local_computation_134_by_P3"
+P3 RECEIVE messageId=M-P1-073 from P1 receivedTimestamp=472 oldClock=470 newClock=473
+P3 RECEIVE messageId=M-P2-078 from P2 receivedTimestamp=471 oldClock=473 newClock=474
+P3 INTERNAL oldClock=474 newClock=475 payload="local_computation_135_by_P3"
+P3 INTERNAL oldClock=475 newClock=476 payload="local_computation_136_by_P3"
+P3 SEND messageId=M-P3-074 to P1 timestamp=477 payload="msg_74_from_P3"
+P3 INTERNAL oldClock=477 newClock=478 payload="local_computation_137_by_P3"
+P3 INTERNAL oldClock=478 newClock=479 payload="local_computation_138_by_P3"
+P3 SEND messageId=M-P3-075 to P1 timestamp=480 payload="msg_75_from_P3"
+P3 INTERNAL oldClock=480 newClock=481 payload="local_computation_139_by_P3"
+P3 SEND messageId=M-P3-076 to P4 timestamp=482 payload="msg_76_from_P3"
+P3 SEND messageId=M-P3-077 to P2 timestamp=483 payload="msg_77_from_P3"
+P3 INTERNAL oldClock=483 newClock=484 payload="local_computation_140_by_P3"
+P3 INTERNAL oldClock=484 newClock=485 payload="local_computation_141_by_P3"
+P3 RECEIVE messageId=M-P1-076 from P1 receivedTimestamp=490 oldClock=485 newClock=491
+P3 SEND messageId=M-P3-078 to P1 timestamp=492 payload="msg_78_from_P3"
+P3 RECEIVE messageId=M-P4-081 from P4 receivedTimestamp=493 oldClock=492 newClock=494
+P3 INTERNAL oldClock=494 newClock=495 payload="local_computation_142_by_P3"
+P3 INTERNAL oldClock=495 newClock=496 payload="local_computation_143_by_P3"
+P3 SEND messageId=M-P3-079 to P4 timestamp=497 payload="msg_79_from_P3"
+P3 INTERNAL oldClock=497 newClock=498 payload="local_computation_144_by_P3"
+P3 INTERNAL oldClock=498 newClock=499 payload="local_computation_145_by_P3"
+P3 SEND messageId=M-P3-080 to P4 timestamp=500 payload="msg_80_from_P3"
+P3 RECEIVE messageId=M-P1-078 from P1 receivedTimestamp=507 oldClock=500 newClock=508
+P3 INTERNAL oldClock=508 newClock=509 payload="local_computation_146_by_P3"
+P3 RECEIVE messageId=M-P2-086 from P2 receivedTimestamp=510 oldClock=509 newClock=511
+P3 SEND messageId=M-P3-081 to P4 timestamp=512 payload="msg_81_from_P3"
+P3 RECEIVE messageId=M-P4-084 from P4 receivedTimestamp=514 oldClock=512 newClock=515
+P3 INTERNAL oldClock=515 newClock=516 payload="local_computation_147_by_P3"
+P3 INTERNAL oldClock=516 newClock=517 payload="local_computation_148_by_P3"
+P3 SEND messageId=M-P3-082 to P1 timestamp=518 payload="msg_82_from_P3"
+P3 INTERNAL oldClock=518 newClock=519 payload="local_computation_149_by_P3"
+P3 RECEIVE messageId=M-P1-081 from P1 receivedTimestamp=525 oldClock=519 newClock=526
+P3 INTERNAL oldClock=526 newClock=527 payload="local_computation_150_by_P3"
+P3 SEND messageId=M-P3-083 to P4 timestamp=528 payload="msg_83_from_P3"
+P3 INTERNAL oldClock=528 newClock=529 payload="local_computation_151_by_P3"
+P3 INTERNAL oldClock=529 newClock=530 payload="local_computation_152_by_P3"
+P3 RECEIVE messageId=M-P1-082 from P1 receivedTimestamp=530 oldClock=530 newClock=531
+P3 INTERNAL oldClock=531 newClock=532 payload="local_computation_153_by_P3"
+P3 RECEIVE messageId=M-P4-087 from P4 receivedTimestamp=532 oldClock=532 newClock=533
+P3 RECEIVE messageId=M-P1-083 from P1 receivedTimestamp=532 oldClock=533 newClock=534
+P3 INTERNAL oldClock=534 newClock=535 payload="local_computation_154_by_P3"
+P3 RECEIVE messageId=M-P4-089 from P4 receivedTimestamp=540 oldClock=535 newClock=541
+P3 SEND messageId=M-P3-084 to P4 timestamp=542 payload="msg_84_from_P3"
+P3 INTERNAL oldClock=542 newClock=543 payload="local_computation_155_by_P3"
+P3 RECEIVE messageId=M-P2-091 from P2 receivedTimestamp=540 oldClock=543 newClock=544
+P3 INTERNAL oldClock=544 newClock=545 payload="local_computation_156_by_P3"
+P3 RECEIVE messageId=M-P1-084 from P1 receivedTimestamp=537 oldClock=545 newClock=546
+P3 INTERNAL oldClock=546 newClock=547 payload="local_computation_157_by_P3"
+P3 RECEIVE messageId=M-P2-092 from P2 receivedTimestamp=543 oldClock=547 newClock=548
+P3 SEND messageId=M-P3-085 to P4 timestamp=549 payload="msg_85_from_P3"
+P3 INTERNAL oldClock=549 newClock=550 payload="local_computation_158_by_P3"
+P3 SEND messageId=M-P3-086 to P4 timestamp=551 payload="msg_86_from_P3"
+P3 INTERNAL oldClock=551 newClock=552 payload="local_computation_159_by_P3"
+P3 SEND messageId=M-P3-087 to P4 timestamp=553 payload="msg_87_from_P3"
+P3 SEND messageId=M-P3-088 to P2 timestamp=554 payload="msg_88_from_P3"
+P3 INTERNAL oldClock=554 newClock=555 payload="local_computation_160_by_P3"
+P3 RECEIVE messageId=M-P1-086 from P1 receivedTimestamp=562 oldClock=555 newClock=563
+P3 INTERNAL oldClock=563 newClock=564 payload="local_computation_161_by_P3"
+P3 INTERNAL oldClock=564 newClock=565 payload="local_computation_162_by_P3"
+P3 SEND messageId=M-P3-089 to P1 timestamp=566 payload="msg_89_from_P3"
+P3 RECEIVE messageId=M-P2-095 from P2 receivedTimestamp=566 oldClock=566 newClock=567
+P3 INTERNAL oldClock=567 newClock=568 payload="local_computation_163_by_P3"
+P3 INTERNAL oldClock=568 newClock=569 payload="local_computation_164_by_P3"
+P3 INTERNAL oldClock=569 newClock=570 payload="local_computation_165_by_P3"
+P3 INTERNAL oldClock=570 newClock=571 payload="local_computation_166_by_P3"
+P3 RECEIVE messageId=M-P2-097 from P2 receivedTimestamp=575 oldClock=571 newClock=576
+P3 SEND messageId=M-P3-090 to P4 timestamp=577 payload="msg_90_from_P3"
+P3 INTERNAL oldClock=577 newClock=578 payload="local_computation_167_by_P3"
+P3 INTERNAL oldClock=578 newClock=579 payload="local_computation_168_by_P3"
+P3 INTERNAL oldClock=579 newClock=580 payload="local_computation_169_by_P3"
+P3 RECEIVE messageId=M-P1-091 from P1 receivedTimestamp=588 oldClock=580 newClock=589
+P3 SEND messageId=M-P3-091 to P2 timestamp=590 payload="msg_91_from_P3"
+P3 INTERNAL oldClock=590 newClock=591 payload="local_computation_170_by_P3"
+P3 SEND messageId=M-P3-092 to P2 timestamp=592 payload="msg_92_from_P3"
+P3 INTERNAL oldClock=592 newClock=593 payload="local_computation_171_by_P3"
+P3 SEND messageId=M-P3-093 to P4 timestamp=594 payload="msg_93_from_P3"
+P3 SEND messageId=M-P3-094 to P4 timestamp=595 payload="msg_94_from_P3"
+P3 RECEIVE messageId=M-P2-099 from P2 receivedTimestamp=601 oldClock=595 newClock=602
+P3 INTERNAL oldClock=602 newClock=603 payload="local_computation_172_by_P3"
+P3 RECEIVE messageId=M-P1-093 from P1 receivedTimestamp=601 oldClock=603 newClock=604
+P3 INTERNAL oldClock=604 newClock=605 payload="local_computation_173_by_P3"
+P3 INTERNAL oldClock=605 newClock=606 payload="local_computation_174_by_P3"
+P3 RECEIVE messageId=M-P1-094 from P1 receivedTimestamp=605 oldClock=606 newClock=607
+P3 SEND messageId=M-P3-095 to P4 timestamp=608 payload="msg_95_from_P3"
+P3 TERMINATE_RECEIVE from P2 receivedTimestamp=609 oldClock=608 newClock=610
+P3 RECEIVE messageId=M-P4-100 from P4 receivedTimestamp=613 oldClock=610 newClock=614
+P3 TERMINATE_RECEIVE from P4 receivedTimestamp=616 oldClock=614 newClock=617
+P3 INTERNAL oldClock=617 newClock=618 payload="local_computation_175_by_P3"
+P3 INTERNAL oldClock=618 newClock=619 payload="local_computation_176_by_P3"
+P3 SEND messageId=M-P3-096 to P2 timestamp=620 payload="msg_96_from_P3"
+P3 INTERNAL oldClock=620 newClock=621 payload="local_computation_177_by_P3"
+P3 SEND messageId=M-P3-097 to P4 timestamp=622 payload="msg_97_from_P3"
+P3 SEND messageId=M-P3-098 to P4 timestamp=623 payload="msg_98_from_P3"
+P3 SEND messageId=M-P3-099 to P2 timestamp=624 payload="msg_99_from_P3"
+P3 INTERNAL oldClock=624 newClock=625 payload="local_computation_178_by_P3"
+P3 INTERNAL oldClock=625 newClock=626 payload="local_computation_179_by_P3"
+P3 INTERNAL oldClock=626 newClock=627 payload="local_computation_180_by_P3"
+P3 INTERNAL oldClock=627 newClock=628 payload="local_computation_181_by_P3"
+P3 INTERNAL oldClock=628 newClock=629 payload="local_computation_182_by_P3"
+P3 SEND messageId=M-P3-100 to P4 timestamp=630 payload="msg_100_from_P3"
+P3 TERMINATE_SEND to P1 timestamp=631
+P3 TERMINATE_SEND to P2 timestamp=632
+P3 TERMINATE_SEND to P4 timestamp=633
+P3 RECEIVE messageId=M-P1-100 from P1 receivedTimestamp=633 oldClock=633 newClock=634
+P3 TERMINATE_RECEIVE from P1 receivedTimestamp=635 oldClock=634 newClock=636

@@ -11,19 +11,8 @@ import digt3203.lamport.observer.LogEvent;
 import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.TimeUnit;
 
-/**
- * Consumer in the Producer-Consumer pattern.
- *
- * Drains the incomingQueue filled by Receiver, deserializes each message,
- * updates the Lamport clock, and publishes the appropriate log event.
- * For TERMINATE messages, notifies the TerminationCoordinator.
- *
- * Exits cleanly on poison pill, then drains any remaining queued messages
- * before terminating to satisfy the spec's "process queued messages before exit" rule.
- */
 public class MessageProcessor extends Thread {
 
-    /** Sentinel value placed in the queue to signal this thread to stop. */
     static final String POISON_PILL = "__SHUTDOWN__";
 
     private static final long POLL_TIMEOUT_MS = 200;
@@ -61,7 +50,7 @@ public class MessageProcessor extends Thread {
             }
         }
 
-        // Drain remaining messages after poison pill
+        // Drain any messages that arrived before the poison pill was processed
         String raw;
         while ((raw = incomingQueue.poll()) != null) {
             if (!POISON_PILL.equals(raw)) {

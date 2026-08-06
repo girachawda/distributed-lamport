@@ -10,23 +10,10 @@ import digt3203.lamport.process.TerminationCoordinator;
 import digt3203.lamport.strategy.DestinationSelectionStrategy;
 import digt3203.lamport.strategy.EventScheduleStrategy;
 
-/**
- * Factory for constructing a fully-wired DistributedProcess.
- * Centralises component assembly so ProcessMain stays thin.
- */
 public class ProcessFactory {
 
     private ProcessFactory() {}
 
-    /**
-     * Builds and wires all components for the given process ID.
-     *
-     * @param processId     the process being constructed (e.g. "P1")
-     * @param config        loaded ConfigurationManager singleton
-     * @param destStrategy  destination selection strategy
-     * @param schedStrategy event schedule strategy
-     * @return a fully assembled DistributedProcess, ready to start
-     */
     public static DistributedProcess build(String processId,
                                             ConfigurationManager config,
                                             DestinationSelectionStrategy destStrategy,

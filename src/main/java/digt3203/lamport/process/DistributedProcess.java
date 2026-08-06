@@ -10,16 +10,6 @@ import java.util.List;
 import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.LinkedBlockingQueue;
 
-/**
- * Orchestrator for one distributed process. Owns all internal threads and coordinates
- * startup and graceful shutdown.
- *
- * Scheduling parameters (documented for the report):
- *   Event delay range : 300ms – 1200ms
- *   Send probability  : 60%   (via EventScheduleStrategy)
- *   Internal prob.    : 40%   (InternalEventGenerator runs independently)
- *   Message limit     : 100 APPLICATION messages per process
- */
 public class DistributedProcess {
 
     public static final int MIN_DELAY_MS = 300;
@@ -42,25 +32,24 @@ public class DistributedProcess {
                                ConfigurationManager config,
                                DestinationSelectionStrategy destStrategy,
                                EventScheduleStrategy schedStrategy) {
-        this.processId    = processId;
-        this.clock        = clock;
-        this.eventManager = eventManager;
-        this.coordinator  = coordinator;
+        this.processId     = processId;
+        this.clock         = clock;
+        this.eventManager  = eventManager;
+        this.coordinator   = coordinator;
         this.incomingQueue = new LinkedBlockingQueue<>();
 
         List<String> peerIds = config.getPeerIds(processId);
         int port = config.getConfig(processId).getPort();
 
-        this.receiver              = new Receiver(processId, port, incomingQueue);
-        this.messageProcessor      = new MessageProcessor(processId, clock, eventManager, coordinator, incomingQueue);
-        this.sender                = new Sender(processId, clock, eventManager, coordinator,
-                                                destStrategy, schedStrategy, peerIds,
-                                                MIN_DELAY_MS, MAX_DELAY_MS, config);
+        this.receiver               = new Receiver(processId, port, incomingQueue);
+        this.messageProcessor       = new MessageProcessor(processId, clock, eventManager, coordinator, incomingQueue);
+        this.sender                 = new Sender(processId, clock, eventManager, coordinator,
+                                                 destStrategy, schedStrategy, peerIds,
+                                                 MIN_DELAY_MS, MAX_DELAY_MS, config);
         this.internalEventGenerator = new InternalEventGenerator(
                 processId, clock, eventManager, MIN_DELAY_MS, MAX_DELAY_MS);
     }
 
-    /** Starts all internal threads. */
     public void start() {
         System.out.println("[" + processId + "] Starting...");
         receiver.start();
@@ -70,13 +59,6 @@ public class DistributedProcess {
         System.out.println("[" + processId + "] All threads started.");
     }
 
-    /**
-     * Blocks until clean shutdown:
-     * 1. Sender finishes 100 APPLICATION sends and fires TERMINATEs.
-     * 2. All 3 peer TERMINATEs have been received.
-     * 3. incomingQueue has been drained.
-     * Then prints the final Lamport clock value and releases I/O threads.
-     */
     public void awaitShutdown() throws InterruptedException {
         sender.join();
         coordinator.awaitAllTerminates();
@@ -95,6 +77,6 @@ public class DistributedProcess {
         System.out.println("[" + processId + "] Shutdown complete.");
     }
 
-    public String      getProcessId() { return processId; }
-    public LamportClock getClock()    { return clock; }
+    public String       getProcessId() { return processId; }
+    public LamportClock getClock()     { return clock; }
 }

@@ -3,11 +3,7 @@ package digt3203.lamport.strategy;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
 
-/**
- * Selects destination processes in round-robin order.
- * Optional testing strategy — not the required policy for Project A submission.
- * Useful for producing deterministic, easily-verifiable execution traces during testing.
- */
+// Not used in the submission — available for deterministic testing
 public class RoundRobinDestinationStrategy implements DestinationSelectionStrategy {
 
     private final AtomicInteger counter = new AtomicInteger(0);

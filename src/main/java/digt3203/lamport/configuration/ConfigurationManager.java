@@ -9,11 +9,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-/**
- * Singleton that loads and exposes the shared process configuration file.
- * Each JVM process has its own singleton instance — there is no cross-process sharing.
- * Thread-safe via double-checked locking on getInstance() and synchronized load().
- */
+// Singleton — each JVM process gets its own instance, no cross-process sharing
 public class ConfigurationManager {
 
     private static final int EXPECTED_TOKENS = 3;
@@ -23,7 +19,6 @@ public class ConfigurationManager {
 
     private ConfigurationManager() {}
 
-    /** Returns the single instance for this JVM process. */
     public static ConfigurationManager getInstance() {
         if (instance == null) {
             synchronized (ConfigurationManager.class) {
@@ -35,11 +30,7 @@ public class ConfigurationManager {
         return instance;
     }
 
-    /**
-     * Parses the configuration file.
-     * Format: one line per process — "processId host port"
-     * Blank lines and lines starting with '#' are ignored.
-     */
+    // Format: "processId host port" per line; blank lines and # comments are ignored
     public synchronized void load(String filePath) throws IOException {
         processes.clear();
         try (BufferedReader reader = new BufferedReader(new FileReader(filePath))) {
@@ -57,25 +48,18 @@ public class ConfigurationManager {
         }
     }
 
-    /** Returns the config for a specific process ID, or null if not found. */
     public ProcessConfig getConfig(String processId) {
         return processes.get(processId);
     }
 
-    /** Returns an unmodifiable view of all loaded process configs. */
     public Map<String, ProcessConfig> getAllConfigs() {
         return Collections.unmodifiableMap(processes);
     }
 
-    /** Returns all known process IDs in load order. */
     public List<String> getAllProcessIds() {
         return new ArrayList<>(processes.keySet());
     }
 
-    /**
-     * Returns the IDs of every process except the given one.
-     * Used by Sender to build the list of valid destinations.
-     */
     public List<String> getPeerIds(String ownId) {
         List<String> peers = getAllProcessIds();
         peers.remove(ownId);
