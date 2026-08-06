@@ -1,10 +1,14 @@
 package digt3203.lamport.communication;
 
+import java.util.regex.Pattern;
+
 // Wire format: messageId|senderId|receiverId|messageType|lamportTimestamp|sequenceNumber|physicalSendTime|payload
 // Payload must not contain '|' or newline characters.
 public class MessageSerializer {
 
     private static final char DELIMITER = '|';
+    private static final int FIELD_COUNT = 8;
+    private static final String SPLIT_PATTERN = Pattern.quote(String.valueOf(DELIMITER));
 
     public static String serialize(Message msg) {
         return msg.getMessageId()          + DELIMITER
@@ -18,8 +22,8 @@ public class MessageSerializer {
     }
 
     public static Message deserialize(String line) {
-        String[] parts = line.split("\\|", 8);
-        if (parts.length < 8) {
+        String[] parts = line.split(SPLIT_PATTERN, FIELD_COUNT);
+        if (parts.length < FIELD_COUNT) {
             throw new IllegalArgumentException("Malformed message: " + line);
         }
         String      messageId        = parts[0];

@@ -15,6 +15,8 @@ public class MessageProcessor extends Thread {
 
     static final String POISON_PILL = "__SHUTDOWN__";
 
+    private static final long POLL_TIMEOUT_MS = 200;
+
     private final String                 processId;
     private final LamportClock           clock;
     private final EventManager           eventManager;
@@ -38,15 +40,13 @@ public class MessageProcessor extends Thread {
     public void run() {
         while (true) {
             try {
-                String raw = incomingQueue.poll(200, TimeUnit.MILLISECONDS);
+                String raw = incomingQueue.poll(POLL_TIMEOUT_MS, TimeUnit.MILLISECONDS);
                 if (raw == null) continue;
                 if (POISON_PILL.equals(raw)) break;
-                process(raw);
+                processSafely(raw, "MessageProcessor error");
             } catch (InterruptedException e) {
                 Thread.currentThread().interrupt();
                 break;
-            } catch (Exception e) {
-                System.err.println("[" + processId + "] MessageProcessor error: " + e.getMessage());
             }
         }
 
@@ -54,10 +54,16 @@ public class MessageProcessor extends Thread {
         String raw;
         while ((raw = incomingQueue.poll()) != null) {
             if (!POISON_PILL.equals(raw)) {
-                try { process(raw); } catch (Exception e) {
-                    System.err.println("[" + processId + "] Drain error: " + e.getMessage());
-                }
+                processSafely(raw, "Drain error");
             }
+        }
+    }
+
+    private void processSafely(String raw, String errorLabel) {
+        try {
+            process(raw);
+        } catch (Exception e) {
+            System.err.println("[" + processId + "] " + errorLabel + ": " + e.getMessage());
         }
     }
 
@@ -66,19 +72,16 @@ public class MessageProcessor extends Thread {
         long    before = clock.getCurrentTime();
         long    after  = clock.updateOnReceive(msg.getLamportTimestamp());
 
-        if (msg.getMessageType() == MessageType.TERMINATE) {
-            eventManager.publish(new LogEvent(
-                    processId, EventType.TERMINATE_RECEIVE,
-                    before, after,
-                    msg.getMessageId(), msg.getSenderId(),
-                    msg.getLamportTimestamp(), msg.getPayload()));
+        boolean isTerminate = msg.getMessageType() == MessageType.TERMINATE;
+        eventManager.publish(new LogEvent(
+                processId,
+                isTerminate ? EventType.TERMINATE_RECEIVE : EventType.RECEIVE,
+                before, after,
+                msg.getMessageId(), msg.getSenderId(),
+                msg.getLamportTimestamp(), msg.getPayload()));
+
+        if (isTerminate) {
             coordinator.markTerminateReceived(msg.getSenderId());
-        } else {
-            eventManager.publish(new LogEvent(
-                    processId, EventType.RECEIVE,
-                    before, after,
-                    msg.getMessageId(), msg.getSenderId(),
-                    msg.getLamportTimestamp(), msg.getPayload()));
         }
     }
 }
