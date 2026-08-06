@@ -1,16 +1,11 @@
 package digt3203.lamport.communication;
 
-/**
- * Converts Message objects to and from the wire format.
- * Wire format (pipe-delimited, single line):
- *   messageId|senderId|receiverId|messageType|lamportTimestamp|sequenceNumber|physicalSendTime|payload
- * The payload field must not contain '|' or newline characters.
- */
+// Wire format: messageId|senderId|receiverId|messageType|lamportTimestamp|sequenceNumber|physicalSendTime|payload
+// Payload must not contain '|' or newline characters.
 public class MessageSerializer {
 
     private static final char DELIMITER = '|';
 
-    /** Serializes a Message to a single line (no trailing newline). */
     public static String serialize(Message msg) {
         return msg.getMessageId()          + DELIMITER
              + msg.getSenderId()           + DELIMITER
@@ -22,7 +17,6 @@ public class MessageSerializer {
              + msg.getPayload();
     }
 
-    /** Deserializes a single wire-format line back into a Message. */
     public static Message deserialize(String line) {
         String[] parts = line.split("\\|", 8);
         if (parts.length < 8) {

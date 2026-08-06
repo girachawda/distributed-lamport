@@ -7,23 +7,12 @@ import java.net.ServerSocket;
 import java.net.Socket;
 import java.util.concurrent.BlockingQueue;
 
-/**
- * Producer in the Producer-Consumer pattern.
- *
- * Opens a ServerSocket on this process's configured port and continuously accepts
- * incoming connections. For each connection it reads one serialized message line
- * and places the raw string into the shared incomingQueue for the MessageProcessor
- * (consumer) to handle. The socket is then closed.
- *
- * This thread never blocks on clock updates or disk I/O, keeping the socket
- * listener maximally responsive.
- */
 public class Receiver extends Thread {
 
-    private final String               processId;
-    private final int                  port;
+    private final String                processId;
+    private final int                   port;
     private final BlockingQueue<String> incomingQueue;
-    private volatile ServerSocket      serverSocket;
+    private volatile ServerSocket       serverSocket;
 
     public Receiver(String processId, int port, BlockingQueue<String> incomingQueue) {
         super("Receiver-" + processId);
@@ -50,6 +39,7 @@ public class Receiver extends Thread {
                         }
                     }
                 } catch (IOException e) {
+                    // ServerSocket was closed during shutdown — normal exit path
                     if (serverSocket.isClosed()) break;
                     System.err.println("[" + processId + "] Receiver accept error: " + e.getMessage());
                 }
@@ -61,7 +51,6 @@ public class Receiver extends Thread {
         }
     }
 
-    /** Closes the ServerSocket to unblock the accept() loop during shutdown. */
     public void shutdown() {
         try {
             if (serverSocket != null && !serverSocket.isClosed()) {

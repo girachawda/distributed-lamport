@@ -6,26 +6,6 @@ import digt3203.lamport.process.DistributedProcess;
 import digt3203.lamport.strategy.RandomDestinationStrategy;
 import digt3203.lamport.strategy.RandomEventScheduleStrategy;
 
-/**
- * Entry point for each distributed process.
- *
- * Usage:
- *   java -jar lamport.jar &lt;processId&gt; [configFile]
- *
- * Examples:
- *   java -jar lamport.jar P1 config.txt
- *   java -jar lamport.jar P2
- *
- * processId must match one of the IDs in the configuration file.
- * configFile defaults to "config.txt" in the current working directory.
- *
- * Scheduling policy (for the report):
- *   Destination policy:   Random (RandomDestinationStrategy)
- *   Send probability:     60%
- *   Internal probability: 40%
- *   Delay range:          300ms – 1200ms
- *   Message limit:        100 APPLICATION messages per process
- */
 public class ProcessMain {
 
     public static void main(String[] args) {

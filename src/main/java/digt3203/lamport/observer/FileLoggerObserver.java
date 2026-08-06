@@ -5,11 +5,6 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.io.PrintWriter;
 
-/**
- * Observer that writes formatted log events to a per-process log file (e.g. P1.log).
- * The file is opened fresh (not append mode) so each run produces a clean log.
- * Thread-safe via synchronized write method.
- */
 public class FileLoggerObserver implements EventObserver {
 
     private final PrintWriter writer;
